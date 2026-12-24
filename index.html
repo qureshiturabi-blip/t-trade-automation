@@ -43,12 +43,57 @@
         <label><span data-i18n="limitPrice">Limit price</span><input id="limitPrice" type="number" min="0" step="0.05" placeholder="Optional"></label>
       </div>
       <div class="risk-grid">
-        <label><span data-i18n="slMode">Stop-loss mode</span><select id="slMode"><option value="amount">₹ Amount</option><option value="percent">% Percent</option><option value="price">Price</option></select></label>
-        <label><span data-i18n="slValue">Stop-loss value</span><input id="slValue" type="number" min="0" step="0.05" value="100"></label>
-        <label><span data-i18n="targetMode">Target mode</span><select id="targetMode"><option value="amount">₹ Amount</option><option value="percent">% Percent</option><option value="price">Price</option></select></label>
-        <label><span data-i18n="targetValue">Target value</span><input id="targetValue" type="number" min="0" step="0.05" value="200"></label>
-        <label><span data-i18n="trailSL">Trailing SL (₹)</span><input id="trailSL" type="number" min="0" step="0.05" value="0"></label>
-        <label><span data-i18n="rr">Risk : Reward</span><input id="rr" readonly value="2.00 : 1"></label>
+  <label>
+    <span data-i18n="slMode">Stop-loss mode</span>
+    <select id="slMode">
+      <option value="amount">₹ Amount</option>
+      <option value="percent">% Percent</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+  <label>
+    <span data-i18n="slValue">Stop-loss value</span>
+    <input id="slValue" type="number" min="0" step="0.05" value="100">
+  </label>
+
+  <label>
+    <span data-i18n="target1Mode">Target 1 mode</span>
+    <select id="target1Mode">
+      <option value="amount">₹ Amount</option>
+      <option value="percent">% Percent</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+  <label>
+    <span data-i18n="target1Value">Target 1 value</span>
+    <input id="target1Value" type="number" min="0" step="0.05" value="200">
+  </label>
+
+  <label>
+    <span data-i18n="target2Mode">Target 2 mode</span>
+    <select id="target2Mode">
+      <option value="amount">₹ Amount</option>
+      <option value="percent">% Percent</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+  <label>
+    <span data-i18n="target2Value">Target 2 value</span>
+    <input id="target2Value" type="number" min="0" step="0.05" value="300">
+  </label>
+
+  <label>
+    <span data-i18n="target3Mode">Target 3 mode</span>
+    <select id="target3Mode">
+      <option value="amount">₹ Amount</option>
+      <option value="percent">% Percent</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+  <label>
+    <span data-i18n="target3Value">Target 3 value</span>
+    <input id="target3Value" type="number" min="0" step="0.05" value="400">
+  </label>
       </div>
       <div class="inline-actions">
         <button id="previewBtn" class="secondary" data-i18n="preview">Preview risk</button>
