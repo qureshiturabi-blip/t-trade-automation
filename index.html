@@ -12,7 +12,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div><h1>T- Trade- Automation</h1><p data-i18n="subtitle">Intraday (MIS) & Delivery (CNC) · Paper Trading</p></div>
+    <div>
+      <h1>T- Trade- Automation</h1>
+      <p data-i18n="subtitle">Intraday (MIS) & Delivery (CNC) · Paper Trading</p>
+    </div>
     <div class="head-actions">
       <button id="langBtn" class="secondary" aria-label="Switch language">हिन्दी</button>
       <span id="modePill" class="pill paper">PAPER MODE</span>
@@ -21,122 +24,228 @@
 
   <main class="wrap">
     <section class="stats">
-      <article class="stat"><small data-i18n="availableMargin">Available margin</small><strong id="margin">₹1,00,000</strong></article>
-      <article class="stat"><small data-i18n="realized">Realized P&amp;L</small><strong id="realized" class="pnl">₹0</strong></article>
-      <article class="stat"><small data-i18n="unrealized">Unrealized P&amp;L</small><strong id="unrealized" class="pnl">₹0</strong></article>
-      <article class="stat"><small data-i18n="riskUsed">Daily risk used</small><strong id="riskUsed">₹0 / ₹2,000</strong></article>
+      <article class="stat">
+        <small data-i18n="availableMargin">Available margin</small>
+        <strong id="margin">₹1,00,000</strong>
+      </article>
+      <article class="stat">
+        <small data-i18n="realized">Realized P&amp;L</small>
+        <strong id="realized" class="pnl">₹0</strong>
+      </article>
+      <article class="stat">
+        <small data-i18n="unrealized">Unrealized P&amp;L</small>
+        <strong id="unrealized" class="pnl">₹0</strong>
+      </article>
+      <article class="stat">
+        <small data-i18n="riskUsed">Daily risk used</small>
+        <strong id="riskUsed">₹0 / ₹2,000</strong>
+      </article>
     </section>
 
     <section class="panel">
-      <div class="section-head"><h2 data-i18n="watchlist">Watchlist</h2><span class="muted" id="marketStatus">SIMULATED LIVE</span></div>
+      <div class="section-head">
+        <h2 data-i18n="watchlist">Watchlist</h2>
+        <span class="muted" id="marketStatus">SIMULATED LIVE</span>
+      </div>
       <div class="watch-grid" id="watchlist"></div>
     </section>
 
     <section class="panel">
       <h2 data-i18n="fastOrder">Fast order</h2>
+
       <div class="form-grid">
-        <label><span data-i18n="symbol">Symbol</span><select id="symbol"></select></label>
-        <label><span data-i18n="side">Side</span><select id="side"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></label>
-        <label><span data-i18n="product">Product</span><select id="product"><option value="MIS">MIS · Intraday</option><option value="CNC">CNC · Delivery</option></select></label>
-        <label><span data-i18n="quantity">Quantity</span><input id="qty" type="number" min="1" step="1" value="1"></label>
-        <label><span data-i18n="orderType">Order type</span><select id="orderType"><option value="MARKET">Market (simulated)</option><option value="LIMIT">Limit</option></select></label>
-        <label><span data-i18n="limitPrice">Limit price</span><input id="limitPrice" type="number" min="0" step="0.05" placeholder="Optional"></label>
+        <label>
+          <span data-i18n="symbol">Symbol</span>
+          <select id="symbol"></select>
+        </label>
+
+        <label>
+          <span data-i18n="side">Side</span>
+          <select id="side">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="product">Product</span>
+          <select id="product">
+            <option value="MIS">MIS · Intraday</option>
+            <option value="CNC">CNC · Delivery</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="quantity">Quantity</span>
+          <input id="qty" type="number" min="1" step="1" value="1">
+        </label>
+
+        <label>
+          <span data-i18n="orderType">Order type</span>
+          <select id="orderType">
+            <option value="MARKET">Market (simulated)</option>
+            <option value="LIMIT">Limit</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="limitPrice">Limit price</span>
+          <input id="limitPrice" type="number" min="0" step="0.05" placeholder="Optional">
+        </label>
       </div>
+
       <div class="risk-grid">
-  <label>
-    <span data-i18n="slMode">Stop-loss mode</span>
-    <select id="slMode">
-      <option value="amount">₹ Amount</option>
-      <option value="percent">% Percent</option>
-      <option value="price">Price</option>
-    </select>
-  </label>
-  <label>
-    <span data-i18n="slValue">Stop-loss value</span>
-    <input id="slValue" type="number" min="0" step="0.05" value="100">
-  </label>
+        <label>
+          <span>Stop-loss mode</span>
+          <select id="slMode">
+            <option value="amount">₹ Amount Mode</option>
+            <option value="price">Share Price Mode</option>
+          </select>
+        </label>
 
-  <label>
-    <span data-i18n="target1Mode">Target 1 mode</span>
-    <select id="target1Mode">
-      <option value="amount">₹ Amount</option>
-      <option value="percent">% Percent</option>
-      <option value="price">Price</option>
-    </select>
-  </label>
-  <label>
-    <span data-i18n="target1Value">Target 1 value</span>
-    <input id="target1Value" type="number" min="0" step="0.05" value="200">
-  </label>
+        <label>
+          <span>Stop-loss value</span>
+          <input id="slValue" type="number" min="0" step="0.05" value="100">
+        </label>
 
-  <label>
-    <span data-i18n="target2Mode">Target 2 mode</span>
-    <select id="target2Mode">
-      <option value="amount">₹ Amount</option>
-      <option value="percent">% Percent</option>
-      <option value="price">Price</option>
-    </select>
-  </label>
-  <label>
-    <span data-i18n="target2Value">Target 2 value</span>
-    <input id="target2Value" type="number" min="0" step="0.05" value="300">
-  </label>
+        <label>
+          <span>Target 1 mode</span>
+          <select id="target1Mode">
+            <option value="amount">₹ Amount Mode</option>
+            <option value="price">Share Price Mode</option>
+          </select>
+        </label>
 
-  <label>
-    <span data-i18n="target3Mode">Target 3 mode</span>
-    <select id="target3Mode">
-      <option value="amount">₹ Amount</option>
-      <option value="percent">% Percent</option>
-      <option value="price">Price</option>
-    </select>
-  </label>
-  <label>
-    <span data-i18n="target3Value">Target 3 value</span>
-    <input id="target3Value" type="number" min="0" step="0.05" value="400">
-  </label>
+        <label>
+          <span>Target 1 value</span>
+          <input id="target1Value" type="number" min="0" step="0.05" value="50">
+        </label>
+
+        <label>
+          <span>Target 2 mode</span>
+          <select id="target2Mode">
+            <option value="amount">₹ Amount Mode</option>
+            <option value="price">Share Price Mode</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Target 2 value</span>
+          <input id="target2Value" type="number" min="0" step="0.05" value="100">
+        </label>
+
+        <label>
+          <span>Target 3 mode</span>
+          <select id="target3Mode">
+            <option value="amount">₹ Amount Mode</option>
+            <option value="price">Share Price Mode</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Target 3 value</span>
+          <input id="target3Value" type="number" min="0" step="0.05" value="150">
+        </label>
       </div>
+
       <div class="inline-actions">
         <button id="previewBtn" class="secondary" data-i18n="preview">Preview risk</button>
         <button id="placeBtn" class="primary" data-i18n="paperOrder">Place paper order</button>
       </div>
-      <p id="orderHint" class="hint" aria-live="polite">Orders are simulated. No broker connection is active.</p>
+
+      <p id="orderHint" class="hint" aria-live="polite">
+        Orders are simulated. No broker connection is active.
+      </p>
     </section>
 
     <section class="panel risk-panel">
-      <div class="section-head"><h2 data-i18n="dailyLimit">Daily loss limit</h2><strong id="lockState" class="safe">UNLOCKED</strong></div>
-      <div class="limit-row">
-        <label><span data-i18n="maxLoss">Maximum daily loss (₹)</span><input id="dailyLimit" type="number" min="1" step="100" value="2000"></label>
-        <button id="saveLimit" class="secondary" data-i18n="saveLimit">Save limit</button>
+      <div class="section-head">
+        <h2 data-i18n="dailyLimit">Daily loss limit</h2>
+        <strong id="lockState" class="safe">UNLOCKED</strong>
       </div>
-      <p class="hint" data-i18n="riskNote">The simulator blocks new paper orders when realized losses reach this limit. This is not a broker-side risk control.</p>
+
+      <div class="limit-row">
+        <label>
+          <span data-i18n="maxLoss">Maximum daily loss (₹)</span>
+          <input id="dailyLimit" type="number" min="1" step="100" value="2000">
+        </label>
+
+        <button id="saveLimit" class="secondary" data-i18n="saveLimit">Save limit</button>
+        <button id="lockBtn" class="danger" type="button">Lock</button>
+      </div>
+
+      <p class="hint" data-i18n="riskNote">
+        The simulator blocks new paper orders when realized losses reach this limit.
+        This is not a broker-side risk control.
+      </p>
     </section>
 
     <section class="panel">
-      <div class="section-head"><h2 data-i18n="positions">Open positions</h2><button id="exportBtn" class="secondary" data-i18n="export">Export CSV</button></div>
+      <div class="section-head">
+        <h2 data-i18n="positions">Open positions</h2>
+        <button id="exportBtn" class="secondary" data-i18n="export">Export CSV</button>
+      </div>
       <div id="positions" class="table-wrap"></div>
     </section>
 
     <section class="panel">
       <h2 data-i18n="history">Order history</h2>
-      <div id="history" class="table-wrap"></div>
+
+      <div class="history-filter">
+        <label>
+          <span>Search history by date</span>
+          <input id="historyDate" type="date">
+        </label>
+        <button id="clearHistoryDate" class="secondary" type="button">
+          Clear date
+        </button>
+      </div>
+
+      <div id="history" class="table-wrap history-wrap"></div>
     </section>
 
     <section class="panel broker-panel">
       <h2 data-i18n="broker">Broker connection</h2>
-      <p data-i18n="brokerText">Navia F&amp;O live integration is a placeholder only. Connect it through a secure backend after obtaining official API access and documentation.</p>
-      <div class="broker-row"><span id="brokerStatus" class="pill paper">PAPER ONLY</span><button id="liveBtn" class="danger" data-i18n="requestLive">Request LIVE mode</button></div>
-      <p class="hint" data-i18n="brokerWarning">Live trading is disabled in this build. Never place API keys, passwords, TOTP seeds, or client secrets in browser code.</p>
+      <p data-i18n="brokerText">
+        Navia F&amp;O live integration is a placeholder only. Connect it through
+        a secure backend after obtaining official API access and documentation.
+      </p>
+
+      <div class="broker-row">
+        <span id="brokerStatus" class="pill paper">PAPER ONLY</span>
+        <button id="liveBtn" class="danger" data-i18n="requestLive">
+          Request LIVE mode
+        </button>
+      </div>
+
+      <p class="hint" data-i18n="brokerWarning">
+        Live trading is disabled in this build. Never place API keys, passwords,
+        TOTP seeds, or client secrets in browser code.
+      </p>
     </section>
-    <footer>Educational simulator · Prices are synthetic · Not investment advice</footer>
+
+    <footer>
+      Educational simulator · Prices are synthetic · Not investment advice
+    </footer>
   </main>
 
   <dialog id="confirmModal">
     <form method="dialog" class="modal">
       <h2 data-i18n="confirmTitle">Live trading confirmation</h2>
-      <p data-i18n="confirmText">This demo has no live broker adapter. No order will be sent. Continue only to review the integration warning.</p>
-      <div class="inline-actions"><button value="cancel" class="secondary" data-i18n="cancel">Cancel</button><button id="confirmLive" value="confirm" class="danger" data-i18n="understand">I understand</button></div>
+      <p data-i18n="confirmText">
+        This demo has no live broker adapter. No order will be sent.
+        Continue only to review the integration warning.
+      </p>
+
+      <div class="inline-actions">
+        <button value="cancel" class="secondary" data-i18n="cancel">Cancel</button>
+        <button id="confirmLive" value="confirm" class="danger" data-i18n="understand">
+          I understand
+        </button>
+      </div>
     </form>
   </dialog>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
